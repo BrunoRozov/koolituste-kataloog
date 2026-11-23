@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import "./App.css";
 import kursus from "./Teema.jsx";
+import popKursus from "./PopularTeema.jsx";
 
 function App() {
   const [selectedTeema, setSelectedTeema] = useState("Kõik");
@@ -45,6 +46,7 @@ function App() {
               <p>
                 Leia endale sobiv koolitus ja arenda oma teadmisi.
               </p>
+              
             </section>
 
             <div className="filters">
@@ -60,6 +62,36 @@ function App() {
                 </button>
               ))}
             </div>
+
+            {selectedTeema === "Kõik" && (
+              <>
+                <section className="popular">
+                  <h2> Populaarsed kursused</h2>
+
+                  <div className="course-grid">
+                    {popKursus.map((course, index) => (
+                      <article className="course-card" key={course.pealkiri}>
+                        <span className="teema">
+                           Populaarne #{index + 1}
+                        </span>
+
+                        <h3>{course.pealkiri}</h3>
+
+                        <p>{course.selgitus}</p>
+
+                        <span className="maht">
+                          Aeg: {course.maht}
+                        </span>
+
+                        <p> {course.opilasi} õppijat</p>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+
+                <hr className="course-section-divider" />
+              </>
+            )}
 
             <section className="course-grid">
               {filteredKursus.map((course, index) => (

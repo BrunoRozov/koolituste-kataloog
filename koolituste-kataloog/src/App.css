@@ -149,9 +149,16 @@ body {
 }
 
 .course-grid {
+  padding-top: 15px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
+}
+
+.course-section-divider {
+  border: 0;
+  border-top: 1px solid #d5d5d5;
+  margin: 28px 0;
 }
 
 .course-card {
@@ -235,6 +242,11 @@ footer {
   color: #ffffff;
   font-size: 12px;
 }
+
+
+/* populaarsed kursused
+
+
 
 /* Mobiilivaade */
 @media (max-width: 700px) {
