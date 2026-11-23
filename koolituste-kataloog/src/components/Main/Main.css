@@ -92,6 +92,11 @@
   color: #555;
 }
 
+.no-courses {
+  margin-top: 20px;
+  color: #666;
+}
+
 @media (max-width: 700px) {
   .course-grid {
     grid-template-columns: repeat(2, 1fr);

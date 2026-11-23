@@ -9,16 +9,27 @@ import popKursus from "./PopularTeema.jsx";
 function App() {
   const [selectedTeema, setSelectedTeema] = useState("Kõik");
   const [activeView, setActiveView] = useState("koolitused");
+  const [searchQuery, setSearchQuery] = useState("");
 
   const categories = ["Kõik", "Programmeerimine", "Andmeanalüüs", "Disain"];
-  const filteredKursus =
-    selectedTeema === "Kõik"
-      ? kursus
-      : kursus.filter((course) => course.teema === selectedTeema);
+  const filteredKursus = kursus.filter((course) => {
+    const matchesCategory =
+      selectedTeema === "Kõik" || course.teema === selectedTeema;
+    const searchableText =
+      `${course.teema} ${course.pealkiri} ${course.selgitus}`.toLocaleLowerCase();
+    const matchesSearch = searchableText.includes(searchQuery.toLocaleLowerCase());
+
+    return matchesCategory && matchesSearch;
+  });
+
+  function handleSearch(query) {
+    setSearchQuery(query);
+    setActiveView("koolitused");
+  }
 
   return (
     <div className="app">
-      <Header onNavigate={setActiveView} />
+      <Header onNavigate={setActiveView} onSearch={handleSearch} />
       <Main
         activeView={activeView}
         categories={categories}
@@ -26,6 +37,7 @@ function App() {
         onTeemaChange={setSelectedTeema}
         courses={filteredKursus}
         popularCourses={popKursus}
+        searchQuery={searchQuery}
       />
       <Footer />
     </div>

@@ -1,4 +1,5 @@
 import Contact from "../Contact/Contact.jsx";
+import Lemmikud from "../Lemmikud/Lemmikud.jsx";
 import "./Main.css";
 
 function Main({
@@ -8,14 +9,23 @@ function Main({
   onTeemaChange,
   courses,
   popularCourses,
+  searchQuery,
 }) {
   return (
     <main
       className="main"
-      id={activeView === "kontakt" ? "kontakt" : "koolitused"}
+      id={
+        activeView === "kontakt"
+          ? "kontakt"
+          : activeView === "lemmikud"
+            ? "lemmikud"
+            : "koolitused"
+      }
     >
       {activeView === "kontakt" ? (
         <Contact />
+      ) : activeView === "lemmikud" ? (
+        <Lemmikud />
       ) : (
         <>
           <section className="intro" id="avaleht">
@@ -35,7 +45,7 @@ function Main({
             ))}
           </div>
 
-          {selectedTeema === "Kõik" && (
+          {selectedTeema === "Kõik" && !searchQuery && (
             <>
               <section className="popular">
                 <h2>Populaarsed kursused</h2>
@@ -69,6 +79,11 @@ function Main({
               </article>
             ))}
           </section>
+          {courses.length === 0 && (
+            <p className="no-courses" role="status">
+              Ühtegi sobivat koolitust ei leitud.
+            </p>
+          )}
         </>
       )}
     </main>
