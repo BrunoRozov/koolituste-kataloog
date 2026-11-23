@@ -1,0 +1,10 @@
+footer {
+  background: linear-gradient(135deg, #78acff, #377efa);
+  background-size: 400% 400%;
+  animation: ICE 18s ease infinite;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  padding: 16px;
+  color: #ffffff;
+  font-size: 12px;
+}

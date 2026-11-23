@@ -1,0 +1,105 @@
+.main {
+  flex: 1;
+  padding: 28px 10px;
+}
+
+.intro h1 {
+  font-size: 26px;
+  margin-bottom: 7px;
+}
+
+.intro p {
+  font-size: 14px;
+  color: #777;
+}
+
+.filters {
+  display: flex;
+  gap: 7px;
+  margin: 20px 0 15px;
+  flex-wrap: wrap;
+}
+
+.filters button {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: 0.2s;
+}
+
+.filters button:hover {
+  background: #eee;
+}
+
+.filters button.active {
+  background: #333;
+  color: white;
+  border-color: #333;
+}
+
+.course-grid {
+  padding-top: 15px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.course-section-divider {
+  border: 0;
+  border-top: 1px solid #d5d5d5;
+  margin: 28px 0;
+}
+
+.course-card {
+  background: white;
+  border-radius: 16px;
+  padding: 15px;
+  min-height: 105px;
+  transition: 0.2s;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid #34373a;
+}
+
+.course-card:hover {
+  box-shadow: 0 3px 10px #00000012;
+  transform: translateY(-2px);
+}
+
+.teema {
+  display: block;
+  color: #888;
+  font-size: 10px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.course-card h3 {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.course-card p {
+  color: #666;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.maht {
+  font-size: 11px;
+  color: #555;
+}
+
+@media (max-width: 700px) {
+  .course-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 450px) {
+  .course-grid {
+    grid-template-columns: 1fr;
+  }
+}

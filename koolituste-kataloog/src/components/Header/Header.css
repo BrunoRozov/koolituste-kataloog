@@ -1,0 +1,99 @@
+.header {
+  background: linear-gradient(135deg, #78acff, #377efa);
+  background-size: 400% 400%;
+  animation: ICE 18s ease infinite;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 2rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  height: 100px;
+  position: relative;
+  z-index: 1;
+}
+
+.header h2 {
+  color: #efebeb;
+  text-decoration: none;
+  margin-left: 1rem;
+  transition: all 0.35s ease;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-brand img {
+  height: 86px;
+  width: auto;
+  flex-shrink: 0;
+  margin-top: 7px;
+  padding: 0;
+  animation: floatLogo 3s ease-in-out infinite;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.3s ease;
+}
+
+.header-brand img:hover {
+  transform: translateY(-3px) scale(1.1);
+  transition: transform 0.5s ease;
+}
+
+.header-brand img:active {
+  transform: scale(0.97);
+  transition: transform 0.1s ease;
+}
+
+.header nav {
+  display: flex;
+  gap: 25px;
+}
+
+.header nav a {
+  padding: 0 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #efebeb;
+  display: flex;
+  align-items: center;
+  margin-left: 0.5rem;
+  margin-right: 20px;
+  text-decoration: none;
+  transition: all 0.35s ease;
+}
+
+.header nav a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(0, 102, 255, 0.4);
+  background: linear-gradient(135deg, #0052cc, #0088ff);
+  border-radius: 16px;
+}
+
+.header nav a:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 700px) {
+  .header {
+    padding: 0 12px;
+  }
+
+  .header nav {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 450px) {
+  .header h2 {
+    font-size: 16px;
+  }
+
+  .header nav a {
+    font-size: 11px;
+  }
+}
