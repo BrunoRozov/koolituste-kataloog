@@ -1,4 +1,7 @@
-function SalvestaLemmik({ kursus, lemmikud, setLemmikud }) {
+import useLemmikud from "../../context/useLemmikud.js";
+
+function SalvestaLemmik({ kursus }) {
+  const { lemmikud, setLemmikud } = useLemmikud();
   const onLemmik = lemmikud.some(
     (lemmik) => lemmik.pealkiri === kursus.pealkiri,
   );

@@ -1,7 +1,10 @@
 import "./Lemmikud.css";
 import SalvestaLemmik from "./Salvesta_lemmik.jsx";
+import useLemmikud from "../../context/useLemmikud.js";
 
-function Lemmikud({ lemmikud, setLemmikud }) {
+function Lemmikud() {
+  const { lemmikud } = useLemmikud();
+
   return (
     <section className="lemmikud">
       <h2>Lemmikud</h2>
@@ -15,11 +18,7 @@ function Lemmikud({ lemmikud, setLemmikud }) {
               <h3>{kursus.pealkiri}</h3>
               <p>{kursus.selgitus}</p>
               <span className="maht">Aeg: {kursus.maht}</span>
-              <SalvestaLemmik
-                kursus={kursus}
-                lemmikud={lemmikud}
-                setLemmikud={setLemmikud}
-              />
+              <SalvestaLemmik kursus={kursus} />
             </article>
           ))}
         </div>

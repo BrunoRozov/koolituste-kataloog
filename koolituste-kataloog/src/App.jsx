@@ -1,23 +1,16 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import "./App.css";
 import Footer from "./components/Footer/Footer.jsx";
 import Header from "./components/Header/Header.jsx";
 import Main from "./components/Main/Main.jsx";
 import kursus from "./Teema.jsx";
 import popKursus from "./PopularTeema.jsx";
+import LemmikudProvider from "./context/LemmikudProvider.jsx";
 
 function App() {
   const [selectedTeema, setSelectedTeema] = useState("Kõik");
   const [activeView, setActiveView] = useState("koolitused");
   const [searchQuery, setSearchQuery] = useState("");
-  const [lemmikud, setLemmikud] = useState(() => {
-    const storedLemmikud = localStorage.getItem("lemmikud");
-    return storedLemmikud ? JSON.parse(storedLemmikud) : [];
-  });
-
-  useEffect(() => {
-    localStorage.setItem("lemmikud", JSON.stringify(lemmikud));
-  }, [lemmikud]);
 
   const categories = ["Kõik", "Programmeerimine", "Andmeanalüüs", "Disain"];
   const filteredKursus = kursus.filter((course) => {
@@ -36,21 +29,21 @@ function App() {
   }
 
   return (
-    <div className="app">
-      <Header onNavigate={setActiveView} onSearch={handleSearch} />
-      <Main
-        activeView={activeView}
-        categories={categories}
-        selectedTeema={selectedTeema}
-        onTeemaChange={setSelectedTeema}
-        courses={filteredKursus}
-        popularCourses={popKursus}
-        searchQuery={searchQuery}
-        lemmikud={lemmikud}
-        setLemmikud={setLemmikud}
-      />
-      <Footer />
-    </div>
+    <LemmikudProvider>
+      <div className="app">
+        <Header onNavigate={setActiveView} onSearch={handleSearch} />
+        <Main
+          activeView={activeView}
+          categories={categories}
+          selectedTeema={selectedTeema}
+          onTeemaChange={setSelectedTeema}
+          courses={filteredKursus}
+          popularCourses={popKursus}
+          searchQuery={searchQuery}
+        />
+        <Footer />
+      </div>
+    </LemmikudProvider>
   );
 }
 

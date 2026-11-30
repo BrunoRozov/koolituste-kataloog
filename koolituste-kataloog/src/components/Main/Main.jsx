@@ -11,8 +11,6 @@ function Main({
   courses,
   popularCourses,
   searchQuery,
-  lemmikud,
-  setLemmikud,
 }) {
   return (
     <main
@@ -28,7 +26,7 @@ function Main({
       {activeView === "kontakt" ? (
         <Contact />
       ) : activeView === "lemmikud" ? (
-        <Lemmikud lemmikud={lemmikud} setLemmikud={setLemmikud} />
+        <Lemmikud />
       ) : (
         <>
           <section className="intro" id="avaleht">
@@ -63,11 +61,7 @@ function Main({
                       <p>{course.selgitus}</p>
                       <span className="maht">Aeg: {course.maht}</span>
                       <p>{course.opilasi} õppijat</p>
-                      <SalvestaLemmik
-                        kursus={course}
-                        lemmikud={lemmikud}
-                        setLemmikud={setLemmikud}
-                      />
+                      <SalvestaLemmik kursus={course} />
                     </article>
                   ))}
                 </div>
@@ -84,11 +78,7 @@ function Main({
                 <h3>{course.pealkiri}</h3>
                 <p>{course.selgitus}</p>
                 <span className="maht">Aeg: {course.maht}</span>
-                <SalvestaLemmik
-                  kursus={course}
-                  lemmikud={lemmikud}
-                  setLemmikud={setLemmikud}
-                />
+                <SalvestaLemmik kursus={course} />
               </article>
             ))}
           </section>
