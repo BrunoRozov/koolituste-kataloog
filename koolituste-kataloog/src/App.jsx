@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./App.css";
 import Footer from "./components/Footer/Footer.jsx";
 import Header from "./components/Header/Header.jsx";
@@ -10,6 +10,14 @@ function App() {
   const [selectedTeema, setSelectedTeema] = useState("Kõik");
   const [activeView, setActiveView] = useState("koolitused");
   const [searchQuery, setSearchQuery] = useState("");
+  const [lemmikud, setLemmikud] = useState(() => {
+    const storedLemmikud = localStorage.getItem("lemmikud");
+    return storedLemmikud ? JSON.parse(storedLemmikud) : [];
+  });
+
+  useEffect(() => {
+    localStorage.setItem("lemmikud", JSON.stringify(lemmikud));
+  }, [lemmikud]);
 
   const categories = ["Kõik", "Programmeerimine", "Andmeanalüüs", "Disain"];
   const filteredKursus = kursus.filter((course) => {
@@ -38,6 +46,8 @@ function App() {
         courses={filteredKursus}
         popularCourses={popKursus}
         searchQuery={searchQuery}
+        lemmikud={lemmikud}
+        setLemmikud={setLemmikud}
       />
       <Footer />
     </div>

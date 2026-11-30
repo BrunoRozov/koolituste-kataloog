@@ -92,6 +92,17 @@
   color: #555;
 }
 
+.favorite-button {
+  display: block;
+  margin-top: 12px;
+  padding: 4px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 1;
+}
+
 .no-courses {
   margin-top: 20px;
   color: #666;

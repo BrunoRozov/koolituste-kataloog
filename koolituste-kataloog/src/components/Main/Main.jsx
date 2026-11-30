@@ -1,5 +1,6 @@
 import Contact from "../Contact/Contact.jsx";
 import Lemmikud from "../Lemmikud/Lemmikud.jsx";
+import SalvestaLemmik from "../Lemmikud/Salvesta_lemmik.jsx";
 import "./Main.css";
 
 function Main({
@@ -10,6 +11,8 @@ function Main({
   courses,
   popularCourses,
   searchQuery,
+  lemmikud,
+  setLemmikud,
 }) {
   return (
     <main
@@ -25,7 +28,7 @@ function Main({
       {activeView === "kontakt" ? (
         <Contact />
       ) : activeView === "lemmikud" ? (
-        <Lemmikud />
+        <Lemmikud lemmikud={lemmikud} setLemmikud={setLemmikud} />
       ) : (
         <>
           <section className="intro" id="avaleht">
@@ -60,6 +63,11 @@ function Main({
                       <p>{course.selgitus}</p>
                       <span className="maht">Aeg: {course.maht}</span>
                       <p>{course.opilasi} õppijat</p>
+                      <SalvestaLemmik
+                        kursus={course}
+                        lemmikud={lemmikud}
+                        setLemmikud={setLemmikud}
+                      />
                     </article>
                   ))}
                 </div>
@@ -76,6 +84,11 @@ function Main({
                 <h3>{course.pealkiri}</h3>
                 <p>{course.selgitus}</p>
                 <span className="maht">Aeg: {course.maht}</span>
+                <SalvestaLemmik
+                  kursus={course}
+                  lemmikud={lemmikud}
+                  setLemmikud={setLemmikud}
+                />
               </article>
             ))}
           </section>
