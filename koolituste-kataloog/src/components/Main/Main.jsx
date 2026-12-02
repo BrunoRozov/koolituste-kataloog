@@ -1,17 +1,20 @@
 import Contact from "../Contact/Contact.jsx";
 import Lemmikud from "../Lemmikud/Lemmikud.jsx";
 import SalvestaLemmik from "../Lemmikud/Salvesta_lemmik.jsx";
+import useSearch from "../../context/useSearch.js";
 import "./Main.css";
+
+const categories = ["Kõik", "Programmeerimine", "Andmeanalüüs", "Disain"];
 
 function Main({
   activeView,
-  categories,
   selectedTeema,
   onTeemaChange,
   courses,
   popularCourses,
-  searchQuery,
 }) {
+  const { searchQuery } = useSearch();
+
   return (
     <main
       className="main"

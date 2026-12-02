@@ -6,13 +6,14 @@ import Main from "./components/Main/Main.jsx";
 import kursus from "./Teema.jsx";
 import popKursus from "./PopularTeema.jsx";
 import LemmikudProvider from "./context/LemmikudProvider.jsx";
+import SearchProvider from "./context/SearchProvider.jsx";
+import useSearch from "./context/useSearch.js";
 
-function App() {
+function AppContent() {
   const [selectedTeema, setSelectedTeema] = useState("Kõik");
   const [activeView, setActiveView] = useState("koolitused");
-  const [searchQuery, setSearchQuery] = useState("");
+  const { searchQuery } = useSearch();
 
-  const categories = ["Kõik", "Programmeerimine", "Andmeanalüüs", "Disain"];
   const filteredKursus = kursus.filter((course) => {
     const matchesCategory =
       selectedTeema === "Kõik" || course.teema === selectedTeema;
@@ -23,26 +24,31 @@ function App() {
     return matchesCategory && matchesSearch;
   });
 
-  function handleSearch(query) {
-    setSearchQuery(query);
+  function handleSearch() {
     setActiveView("koolitused");
   }
 
   return (
+    <div className="app">
+      <Header onNavigate={setActiveView} onSearch={handleSearch} />
+      <Main
+        activeView={activeView}
+        selectedTeema={selectedTeema}
+        onTeemaChange={setSelectedTeema}
+        courses={filteredKursus}
+        popularCourses={popKursus}
+      />
+      <Footer />
+    </div>
+  );
+}
+
+function App() {
+  return (
     <LemmikudProvider>
-      <div className="app">
-        <Header onNavigate={setActiveView} onSearch={handleSearch} />
-        <Main
-          activeView={activeView}
-          categories={categories}
-          selectedTeema={selectedTeema}
-          onTeemaChange={setSelectedTeema}
-          courses={filteredKursus}
-          popularCourses={popKursus}
-          searchQuery={searchQuery}
-        />
-        <Footer />
-      </div>
+      <SearchProvider>
+        <AppContent />
+      </SearchProvider>
     </LemmikudProvider>
   );
 }

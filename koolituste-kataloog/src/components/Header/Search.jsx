@@ -1,11 +1,14 @@
 import { useState } from "react";
+import useSearch from "../../context/useSearch.js";
 
 function Search({ onSearch }) {
   const [query, setQuery] = useState("");
+  const { setSearchQuery } = useSearch();
 
   function handleSubmit(event) {
     event.preventDefault();
-    onSearch(query.trim());
+    setSearchQuery(query.trim());
+    onSearch();
   }
 
   return (
