@@ -1,6 +1,8 @@
+import { useState } from "react";
 import Contact from "../Contact/Contact.jsx";
 import Lemmikud from "../Lemmikud/Lemmikud.jsx";
 import SalvestaLemmik from "../Lemmikud/Salvesta_lemmik.jsx";
+import kursus from "../../Teema.jsx";
 import useSearch from "../../context/useSearch.js";
 import "./Main.css";
 
@@ -8,12 +10,21 @@ const categories = ["Kõik", "Programmeerimine", "Andmeanalüüs", "Disain"];
 
 function Main({
   activeView,
-  selectedTeema,
-  onTeemaChange,
-  courses,
   popularCourses,
 }) {
+  const [selectedTeema, setSelectedTeema] = useState("Kõik");
   const { searchQuery } = useSearch();
+  const filteredKursus = kursus.filter((course) => {
+    const matchesCategory =
+      selectedTeema === "Kõik" || course.teema === selectedTeema;
+    const searchableText =
+      `${course.teema} ${course.pealkiri} ${course.selgitus}`.toLocaleLowerCase();
+    const matchesSearch = searchableText.includes(
+      searchQuery.toLocaleLowerCase(),
+    );
+
+    return matchesCategory && matchesSearch;
+  });
 
   return (
     <main
@@ -42,7 +53,7 @@ function Main({
               <button
                 key={teema}
                 className={selectedTeema === teema ? "active" : ""}
-                onClick={() => onTeemaChange(teema)}
+                onClick={() => setSelectedTeema(teema)}
               >
                 {teema}
               </button>
@@ -75,7 +86,7 @@ function Main({
           )}
 
           <section className="course-grid">
-            {courses.map((course) => (
+            {filteredKursus.map((course) => (
               <article className="course-card" key={course.pealkiri}>
                 <span className="teema">{course.teema}</span>
                 <h3>{course.pealkiri}</h3>
@@ -85,7 +96,7 @@ function Main({
               </article>
             ))}
           </section>
-          {courses.length === 0 && (
+          {filteredKursus.length === 0 && (
             <p className="no-courses" role="status">
               Ühtegi sobivat koolitust ei leitud.
             </p>
